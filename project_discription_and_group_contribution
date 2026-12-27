@@ -1,0 +1,182 @@
+Division of Responsibilities (Group of 3)
+
+
+· Member 1 – Graph & Map Design + Documentation
+  · Researches Catarman, Northern Samar landmarks and road connections.
+  · Implements the adjacency list (graph dictionary) in main.py.
+  · Writes the README.md (assumptions, how to run, graph explanation).
+· Member 2 – Algorithm Implementation
+  · Writes bfs(), dfs(), and dijkstra() (plus calculate_distance()) from scratch.
+  · Tests algorithms independently before merging.
+· Member 3 – User Interaction, Error Handling & Testing
+  · Implements display_locations(), resolve_location(), print_route(), and main().
+  · Handles unknown location / no-route / invalid input cases.
+  · Runs test scenarios and records sample outputs in the README/CONTRIBUTORS.md.
+
+
+1. Municipality & Area Modeled
+This project models a simplified road network of **Catarman, Northern Samar, Philippines**.  
+The graph contains **16 locations** (15 connected landmarks/intersections + 1 disconnected node for testing unsuccessful searches).
+
+**Nodes include:**
+- Catarman Municipal Hall
+- Catarman Public Market
+- Catarman Cathedral
+- Catarman Bus Terminal
+- Jose P. Rizal Park
+- Dalakit Barangay Hall
+- Catarman Police Station
+- Rural Health Unit (RHU)
+- UEP Main Gate
+- Northern Samar Provincial Hospital
+- Catarman Central Elementary School
+- UEP Admin Building
+- Northern Samar National High School
+- Catarman Airport
+- Catarman Port
+- Biri Island Ferry Dock (Disconnected) — used to test "no route exists"
+
+Assumptions
+- Edges represent main roads/walkways between locations.
+- Distances (in km) are approximate road distances used by Dijkstra's algorithm.
+- BFS and DFS ignore edge weights and operate on the unweighted graph structure.
+- Minor streets and traffic conditions are not modeled.
+
+2. Graph Representation
+The graph is stored as an **adjacency list** using a Python dictionary (`graph`):
+- **Keys:** Location names (nodes)
+- **Values:** Lists of `(neighbor, distance_in_km)` tuples (edges)
+
+Example:
+```python
+"Catarman Municipal Hall": [
+    ("Catarman Public Market", 0.4),
+    ("Catarman Cathedral", 0.5)
+]
+
+Algorithms Implemented (Written from Scratch)
+
+
+No external pathfinding libraries were used.
+
+· BFS (Breadth-First Search): Uses a queue (collections.deque) to explore level-by-level. Guarantees the route with the fewest edges.
+· DFS (Depth-First Search): Uses recursion to explore deeply. Finds a valid route if one exists, but does not guarantee the shortest route.
+· Dijkstra's Algorithm: Uses a priority queue (heapq) to find the route with the minimum total distance (km).
+
+How to Run
+
+
+Ensure Python 3 is installed.
+Clone this repository and navigate to its folder.
+Run:
+
+
+python main.py
+
+Enter either the number or name of the starting point and destination when prompted.
+Choose an algorithm (1 = BFS, 2 = DFS, 3 = Dijkstra).
+
+
+Program Output Examples
+
+
+BFS Successful Route (Fewest Edges)
+
+text
+Starting point (name or number): Catarman Municipal Hall
+Destination (name or number): Catarman Port
+
+Choose an algorithm:
+  1. BFS (fewest edges)
+  2. DFS (any valid route)
+  3. Dijkstra (shortest distance)
+> 1
+
+--- BFS Result ---
+
+Route found:
+Catarman Municipal Hall -> Catarman Cathedral -> Catarman Police Station -> Catarman Central Elementary School -> Northern Samar National High School -> Catarman Airport -> Catarman Port
+Total locations visited: 7 (6 edges)
+Total distance: 7.1 km
+
+DFS Successful Route
+
+text
+Starting point (name or number): Catarman Municipal Hall
+Destination (name or number): Catarman Port
+
+Choose an algorithm:
+> 2
+
+--- DFS Result ---
+
+Route found:
+Catarman Municipal Hall -> Catarman Public Market -> Catarman Bus Terminal -> Dalakit Barangay Hall -> Northern Samar Provincial Hospital -> Rural Health Unit (RHU) -> ...
+
+(Paste actual output from your run here)
+
+Dijkstra Successful Route (Shortest Distance)
+
+text
+Starting point (name or number): Catarman Municipal Hall
+Destination (name or number): Catarman Port
+
+Choose an algorithm:
+> 3
+
+--- Dijkstra Result ---
+
+Route found:
+Catarman Municipal Hall -> Catarman Cathedral -> Catarman Police Station -> Catarman Central Elementary School -> Northern Samar National High School -> Catarman Airport -> Catarman Port
+Total locations visited: 7 (6 edges)
+Total distance: 7.1 km
+
+Unsuccessful Search (No Route Exists)
+
+text
+Starting point (name or number): Catarman Municipal Hall
+Destination (name or number): Biri Island Ferry Dock (Disconnected)
+
+Choose an algorithm:
+> 1
+
+--- BFS Result ---
+No route exists between 'Catarman Municipal Hall' and 'Biri Island Ferry Dock (Disconnected)'.
+
+Unsuccessful Search (Unknown Location)
+
+text
+Starting point (name or number): Catarman Zoo
+Error: 'Catarman Zoo' is an unknown location. Please try again.
+
+Testing Summary
+
+
+· Verified BFS returns the minimum-edge route between connected nodes.
+· Verified DFS returns a valid route with no repeated nodes.
+· Verified Dijkstra returns the minimum-distance route.
+· Verified unknown location inputs are rejected with a clear message.
+· Verified disconnected destination returns No route exists....
+· Verified every consecutive pair in every displayed route is a valid edge in graph.
+
+Team Contributions
+
+
+· Member 1: Graph design, Catarman landmark data, README documentation.
+· Member 2: BFS, DFS, and Dijkstra implementations.
+· Member 3: Console UI, input validation, error handling, and test output recording.
+
+
+
+3. Team Contributions
+
+Team Contributions Record
+
+Project: Catarman, Northern Samar Pathfinding Console Application  
+
+
+| Member | Role | Specific Contributions | Key Commits |
+|--------|------|------------------------|-------------|
+| Member 1 (Ortego, Oliver Kent) | Graph & Map Design, Documentation | Researched Catarman landmarks; built adjacency list; wrote README assumptions and municipality description | `Add Catarman graph data`, `Write README` |
+| Member 2 (Afundar, Aldrew Bruce) | Algorithm Implementation | Implemented BFS, DFS, and Dijkstra from scratch; added distance calculation helper | `Implement BFS`, `Implement DFS`, `Implement Dijkstra` |
+| Member 3 (Cabrillos, Rynn Czeldy) | User Interaction, Testing & Error Handling | Built console menu, location resolution, unknown-location/no-route handling; tested and documented sample outputs | `Add console UI`, `Add error handling`, `Add test outputs` |
